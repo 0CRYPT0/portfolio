@@ -11,8 +11,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Alex Mercer — Product Designer",
-  description: "Product designer from New York, US. Currently designing at Horizon Labs.",
+  title: "Oussema — Full-Stack Developer",
+  description: "Full-stack developer from Tunisia. Building web apps, ERPs, and automation tools.",
 };
 
 export default function RootLayout({
@@ -24,7 +24,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body className={`${inter.variable} antialiased`}>
         <ThemeProvider>
-          <div className="min-h-screen flex flex-col items-center px-5 pt-7 pb-10" style={{ background: "var(--background)" }}>
+          <div className="min-h-screen flex flex-col items-center px-3 sm:px-5 pt-5 sm:pt-7 pb-8 sm:pb-10" style={{ background: "var(--background)" }}>
             <div className="w-full max-w-[560px] flex flex-col gap-[10px]">
               {children}
               <Footer />

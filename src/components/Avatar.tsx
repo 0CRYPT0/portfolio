@@ -3,12 +3,12 @@
 import Image from "next/image";
 import { useState } from "react";
 
-export function Avatar() {
+export function Avatar({ className = "" }: { className?: string }) {
   const [errored, setErrored] = useState(false);
 
   return (
     <div
-      className="relative w-[108px] h-[120px] rounded-[20px] flex-shrink-0 overflow-hidden transition-transform duration-300 hover:scale-[1.03]"
+      className={`relative w-[80px] h-[90px] sm:w-[108px] sm:h-[120px] rounded-[16px] sm:rounded-[20px] flex-shrink-0 overflow-hidden transition-transform duration-300 hover:scale-[1.03] ${className}`}
       style={{
         border: "1px solid var(--border)",
         boxShadow: "0 4px 20px rgba(0,0,0,0.10), 0 1px 3px rgba(0,0,0,0.06)",

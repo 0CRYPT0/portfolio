@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
+import data from "@/data/portfolio.json";
 
 function Panel({ children }: { children: React.ReactNode }) {
   return (
@@ -18,20 +19,35 @@ function Panel({ children }: { children: React.ReactNode }) {
 const inputClass =
   "w-full rounded-[11px] px-4 py-[11px] text-[13.5px] outline-none transition-colors duration-150 focus:ring-1";
 
+const { identity } = data;
+
 export default function HirePage() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   }
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const { name, email, message } = form;
-    const mailto = `mailto:tayzonoussema@gmail.com?subject=Hire inquiry from ${encodeURIComponent(name)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`)}`;
-    window.location.href = mailto;
-    setSent(true);
+    setSubmitting(true);
+    setError("");
+    try {
+      const res = await fetch("/api/messages", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      if (!res.ok) throw new Error("Failed to send");
+      setSent(true);
+    } catch {
+      setError("Something went wrong. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -42,7 +58,7 @@ export default function HirePage() {
 
       <div className="animate-fade-up" style={{ animationDelay: "0.05s" }}>
         <Panel>
-          <div className="px-6 pt-[22px] pb-[26px]">
+          <div className="px-4 sm:px-6 pt-[22px] pb-[26px]">
             {/* Header */}
             <div className="mb-6">
               <Link
@@ -54,7 +70,7 @@ export default function HirePage() {
                 Available for work
               </Link>
               <h1
-                className="text-[28px] font-extrabold tracking-[-0.04em] leading-[1.1] mb-2"
+                className="text-[22px] sm:text-[28px] font-extrabold tracking-[-0.04em] leading-[1.1] mb-2"
                 style={{ color: "var(--foreground)" }}
               >
                 Let&apos;s work together
@@ -152,12 +168,18 @@ export default function HirePage() {
                   />
                 </div>
 
+                {error && (
+                  <p className="text-[12.5px] text-center" style={{ color: "var(--destructive, #ef4444)" }}>
+                    {error}
+                  </p>
+                )}
                 <button
                   type="submit"
-                  className="mt-1 inline-flex items-center justify-center gap-3 rounded-sm px-5 py-[11px] text-[14px] font-semibold tracking-wide transition-all duration-150 hover:opacity-80 hover:-translate-y-px active:translate-y-0 cursor-pointer"
+                  disabled={submitting}
+                  className="mt-1 inline-flex items-center justify-center gap-3 rounded-sm px-5 py-[11px] text-[14px] font-semibold tracking-wide transition-all duration-150 hover:opacity-80 hover:-translate-y-px active:translate-y-0 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:translate-y-0"
                   style={{ background: "var(--primary)", color: "var(--primary-foreground)", border: "none" }}
                 >
-                  Send message
+                  {submitting ? "Sending…" : "Send message"}
                 </button>
               </form>
             )}

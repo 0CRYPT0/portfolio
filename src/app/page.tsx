@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
-import { Avatar } from "@/components/Avatar";
+import data from "@/data/portfolio.json";
 
 const ArrowLeft = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-[10px] h-[10px]">
@@ -42,25 +42,16 @@ const CheckIcon = () => (
   </svg>
 );
 
-const projects = [
-  { name: "Morva labs", sub: "Visual design, Branding", bg: "linear-gradient(140deg,#7c3aed,#a855f7)", letter: "M" },
-  { name: "Rectangle", sub: "Product design, Icon design", bg: "linear-gradient(140deg,#db2777,#9333ea)", letter: "R" },
-  { name: "Simply", sub: "Landing page, Illustration design", bg: "linear-gradient(140deg,#ea580c,#f97316)", letter: "S" },
-];
-
-const products = [
-  { name: "Portafo", bg: "#18181b", letter: "P" },
-  { name: "Faktur Invoice", bg: "linear-gradient(140deg,#0f172a,#1d4ed8)", letter: "F" },
-  { name: "Goven", bg: "linear-gradient(140deg,#1e1b4b,#4f46e5)", letter: "G" },
-  { name: "Subtle Folio", bg: "linear-gradient(140deg,#292524,#78716c)", letter: "S" },
-];
+const { identity, projects: allProjects, scripts: allScripts } = data;
+const projects = allProjects.slice(0, 3);
+const scripts = allScripts.slice(0, 3);
 
 
 function RowItem({ children, href = "#" }: { children: React.ReactNode; href?: string }) {
   return (
     <a
       href={href}
-      className="flex items-center gap-[13px] px-[14px] py-3 rounded-[13px] cursor-pointer no-underline transition-all duration-150 hover:-translate-y-px group"
+      className="flex items-center gap-[15px] px-[16px] py-[14px] rounded-[13px] cursor-pointer no-underline transition-all duration-150 hover:-translate-y-px group"
       style={{
         border: "1px solid var(--row-border)",
         background: "var(--row-bg)",
@@ -97,7 +88,7 @@ export default function Home() {
   const [copied, setCopied] = useState(false);
 
   function copyEmail() {
-    navigator.clipboard.writeText("alex@example.com").catch(() => {});
+    navigator.clipboard.writeText(identity.email).catch(() => {});
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   }
@@ -117,7 +108,7 @@ export default function Home() {
         {/* HERO */}
         <div className="animate-fade-up" style={{ animationDelay: "0.05s" }}>
           <Panel>
-            <div className="px-6 pt-[22px] pb-[26px]">
+            <div className="px-4 sm:px-6 pt-[22px] pb-[26px]">
               <div className="flex items-center justify-between mb-5">
                 <div className="flex items-center gap-[5px] text-[11.5px] font-medium" style={{ color: "var(--muted-foreground)" }}>
                   <ArrowLeft />
@@ -134,12 +125,13 @@ export default function Home() {
               </div>
               <div className="flex items-start justify-between gap-4">
                 <div className="flex-1">
-                  <h1 className="text-[36px] font-extrabold tracking-[-0.045em] leading-[1.08] mb-[10px]" style={{ color: "var(--foreground)" }}>
-                    I&apos;m Alex Mercer
+                  <h1 className="text-[26px] sm:text-[36px] font-extrabold tracking-[-0.045em] leading-[1.08] mb-[10px]" style={{ color: "var(--foreground)" }}>
+                    I&apos;m {identity.name}
                   </h1>
                   <p className="text-[13.5px] leading-[1.68] mb-[18px]" style={{ color: "var(--sub)" }}>
-                    Product designer from New York, US.<br />
-                    Currently designing at Horizon Labs.
+                    {identity.heroTagline.split("\n").map((line, i) => (
+                      <span key={i}>{line}{i < identity.heroTagline.split("\n").length - 1 && <br />}</span>
+                    ))}
                   </p>
                   <div className="flex items-center gap-2 flex-wrap">
                     <Link
@@ -160,7 +152,6 @@ export default function Home() {
                     </button>
                   </div>
                 </div>
-                <Avatar />
               </div>
             </div>
           </Panel>
@@ -181,47 +172,70 @@ export default function Home() {
             </div>
             <div className="flex flex-col gap-1.5 px-[14px] pb-4">
               {projects.map((p) => (
-                <RowItem key={p.name}>
+                <RowItem key={p.name} href={`/projects/${p.slug}`}>
                   <div
-                    className="w-[42px] h-[42px] rounded-[11px] flex-shrink-0 flex items-center justify-center text-[15px] font-black text-white overflow-hidden"
+                    className="w-[50px] h-[50px] rounded-[12px] flex-shrink-0 flex items-center justify-center text-[18px] font-black text-white overflow-hidden"
                     style={{ background: p.bg }}
                   >
                     {p.letter}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <div className="text-[13.5px] font-semibold tracking-[-0.02em] leading-[1.25]" style={{ color: "var(--foreground)" }}>{p.name}</div>
-                    <div className="text-[12px] mt-0.5" style={{ color: "var(--muted-foreground)" }}>{p.sub}</div>
+                    <div className="text-[15px] font-semibold tracking-[-0.02em] leading-[1.25]" style={{ color: "var(--foreground)" }}>{p.name}</div>
+                    <div className="text-[13px] mt-0.5" style={{ color: "var(--muted-foreground)" }}>{p.sub}</div>
                   </div>
                   <div className="opacity-35 flex items-center transition-all duration-150 group-hover:opacity-70 group-hover:translate-x-0.5" style={{ color: "var(--muted-foreground)" }}>
                     <ChevronRight />
                   </div>
                 </RowItem>
               ))}
+              {allProjects.length > projects.length && (
+                <Link
+                  href="/projects"
+                  className="flex items-center justify-center gap-2 px-[16px] py-[13px] rounded-[13px] no-underline transition-all duration-150 hover:-translate-y-px"
+                  style={{
+                    border: "1px dashed var(--row-border)",
+                    background: "transparent",
+                    color: "var(--muted-foreground)",
+                  }}
+                >
+                  <span className="text-[13px] font-medium">
+                    +{allProjects.length - projects.length} more projects — interested? View all
+                  </span>
+                  <ArrowRight />
+                </Link>
+              )}
             </div>
           </Panel>
         </div>
 
-        {/* PRODUCTS */}
+        {/* SCRIPTS & BOTS */}
         <div className="animate-fade-up" style={{ animationDelay: "0.15s" }}>
           <Panel>
-            <div className="flex items-center px-[22px] pt-[18px] pb-3">
-              <SectionLabel>Products</SectionLabel>
+            <div className="flex items-center justify-between px-[22px] pt-[18px] pb-3">
+              <SectionLabel>Scripts & BOTs</SectionLabel>
+              <Link
+                href="/scripts-bots"
+                className="flex items-center gap-1 text-[11.5px] font-medium no-underline transition-colors duration-150 hover:opacity-70"
+                style={{ color: "var(--muted-foreground)" }}
+              >
+                View All <ArrowRight />
+              </Link>
             </div>
             <div className="flex flex-col gap-1.5 px-[14px] pb-4">
-              {products.map((p) => (
+              {scripts.map((p) => (
                 <RowItem key={p.name}>
                   <div
-                    className="w-[42px] h-[42px] rounded-[11px] flex-shrink-0 flex items-center justify-center text-[15px] font-black text-white overflow-hidden"
+                    className="w-[50px] h-[50px] rounded-[12px] flex-shrink-0 flex items-center justify-center text-[18px] font-black text-white overflow-hidden"
                     style={{ background: p.bg }}
                   >
                     {p.letter}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <div className="text-[13.5px] font-semibold tracking-[-0.02em] leading-[1.25]" style={{ color: "var(--foreground)" }}>{p.name}</div>
+                    <div className="text-[15px] font-semibold tracking-[-0.02em] leading-[1.25]" style={{ color: "var(--foreground)" }}>{p.name}</div>
                   </div>
                   <div className="flex items-center gap-2.5 flex-shrink-0">
                     <span className="text-[9.5px] font-bold tracking-[0.08em] uppercase" style={{ color: "var(--muted-foreground)" }}>
-                      Framer Template
+                      {p.type}
                     </span>
                     <div className="opacity-35 flex items-center transition-all duration-150 group-hover:opacity-70 group-hover:translate-x-0.5" style={{ color: "var(--muted-foreground)" }}>
                       <ChevronRight />
@@ -229,6 +243,22 @@ export default function Home() {
                   </div>
                 </RowItem>
               ))}
+              {allScripts.length > scripts.length && (
+                <Link
+                  href="/scripts-bots"
+                  className="flex items-center justify-center gap-2 px-[16px] py-[13px] rounded-[13px] no-underline transition-all duration-150 hover:-translate-y-px"
+                  style={{
+                    border: "1px dashed var(--row-border)",
+                    background: "transparent",
+                    color: "var(--muted-foreground)",
+                  }}
+                >
+                  <span className="text-[13px] font-medium">
+                    +{allScripts.length - scripts.length} more scripts — interested? View all
+                  </span>
+                  <ArrowRight />
+                </Link>
+              )}
             </div>
           </Panel>
         </div>
@@ -236,12 +266,12 @@ export default function Home() {
         {/* CTA */}
         <div className="animate-fade-up" style={{ animationDelay: "0.18s" }}>
           <Panel>
-            <div className="px-6 py-10 text-center">
-              <div className="text-[30px] font-extrabold tracking-[-0.045em] leading-[1.1] mb-2" style={{ color: "var(--foreground)" }}>
+            <div className="px-4 sm:px-6 py-8 sm:py-10 text-center">
+              <div className="text-[24px] sm:text-[30px] font-extrabold tracking-[-0.045em] leading-[1.1] mb-2" style={{ color: "var(--foreground)" }}>
                 Let&apos;s work together.
               </div>
               <p className="text-[13.5px] leading-[1.55] mb-[22px]" style={{ color: "var(--sub)" }}>
-                Creating user experience and visual appealing design
+                {identity.ctaTagline}
               </p>
               <div className="flex items-center justify-center gap-2 flex-wrap">
                 <Link

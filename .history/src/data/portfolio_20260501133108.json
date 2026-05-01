@@ -1,0 +1,399 @@
+{
+  "identity": {
+    "name": "Oussema",
+    "role": "Full-Stack Developer",
+    "location": "Tunisia",
+    "company": "Freelance",
+    "email": "tayzonoussema@gmail.com",
+    "contactEmail": "tayzonoussema@gmail.com",
+    "available": true,
+    "bio": [
+      "A full-stack developer based in Tunisia, building web applications, automation tools, and industry-specific ERPs. I work across the entire stack — from database design and REST APIs to polished, responsive frontends.",
+      "Most of my work is freelance: custom ERP systems, trading platforms, scrapers, and browser extensions. I build everything solo, which means I own the full product from architecture decisions down to deployment."
+    ],
+    "heroTagline": "Full-stack developer from Tunisia.\nBuilding web apps, ERPs, and automation tools.",
+    "ctaTagline": "Building reliable full-stack products from backend to frontend",
+    "aboutCtaTagline": "Open to freelance projects and full-time opportunities.",
+    "projectsCtaTagline": "I'm available for freelance work and new collaborations.",
+    "github": "https://github.com/0CRYPT0",
+    "facebook": "https://www.facebook.com/tn.mw1/",
+    "x": "https://x.com/O_SamaX",
+    "linkedin": null
+  },
+  "projects": [
+    {
+      "slug": "brutreview",
+      "name": "BrutReview",
+      "sub": "Full-stack web app, Chrome extension",
+      "bg": "linear-gradient(140deg,#1a1a2e,#e94560)",
+      "letter": "B",
+      "year": "2024",
+      "tags": ["Full-Stack", "Next.js", "FastAPI", "Chrome Extension"],
+      "overview": "A product review aggregator with scraped data, admin panel, and browser extension.",
+      "description": [
+        "BrutReview is a full-stack product research platform that aggregates reviews and ratings for electronics — keyboards, laptops, monitors, mice, TVs, phones, and games — scraped from sources like RTINGS.com and Reddit.",
+        "The stack is a FastAPI backend with a Next.js frontend and a separate admin panel for managing products, images, SEO, and newsletter subscribers. A Chrome extension lets users pull up BrutReview data while browsing product pages.",
+        "I built everything solo: the scraper pipeline, the REST API, both frontends, and the extension. The backend handles 400+ product images and structured review data across seven categories."
+      ],
+      "images": [
+        "/projects/brutreview/home.png",
+        "/projects/brutreview/product.png",
+        "/projects/brutreview/categ.png",
+        "/projects/brutreview/best-list.PNG",
+        "/projects/brutreview/about.PNG",
+        "/projects/brutreview/products-admin.PNG",
+        "/projects/brutreview/produtc-admin-edit.PNG",
+        "/projects/brutreview/seo.PNG",
+        "/projects/brutreview/newsletter.PNG",
+        "/projects/brutreview/settings.PNG",
+        "/projects/brutreview/contact-us.PNG",
+        "/projects/brutreview/contactmsg.PNG"
+      ]
+    },
+    {
+      "slug": "dasristerile",
+      "name": "Dasristerile ERP",
+      "sub": "Full-stack ERP system for waste collection companies",
+      "bg": "linear-gradient(140deg,#052e16,#166534,#15803d)",
+      "letter": "D",
+      "year": "2025",
+      "tags": ["Full-Stack", "Django", "Next.js", "ERP", "OCR"],
+      "overview": "An industry-specific ERP for waste collection companies — covering accounting, fleet, HR, and a Tunisian-compliant billing engine with OCR receipt scanning.",
+      "description": [
+        "Dasristerile is a full-stack ERP built specifically for waste collection companies in Tunisia. It unifies the core business functions — accounting, inventory, CRM, and HR — into a single platform tailored to the operational realities of the waste industry.",
+        "The centerpiece is a custom billing engine that calculates invoices according to Tunisian regulations, factoring in waste type, volume, and transport distance. I integrated OCR that reads weight receipts automatically, eliminating manual data entry and reducing billing errors.",
+        "The system also handles truck scheduling, fuel tracking, and fleet management, giving dispatchers a real-time view of every vehicle. Environmental compliance reporting is built in, so companies can track their waste chain end-to-end and meet regulatory requirements without extra tooling.",
+        "The initial version was built with Django and SQLite. As the platform scaled, the frontend was migrated to Next.js backed by a Django REST API, enabling faster iteration on the client side while keeping the battle-tested business logic on the server."
+      ],
+      "images": [
+        "/projects/dasristerile/home.jpg",
+        "/projects/dasristerile/login.jpg",
+        "/projects/dasristerile/form.jpg",
+        "/projects/dasristerile/formule.jpg",
+        "/projects/dasristerile/profile.jpg"
+      ]
+    },
+    {
+      "slug": "copy-trade",
+      "name": "Chebbi Trading",
+      "sub": "Full-stack MT5 copy trading platform with real-time WebSockets",
+      "bg": "linear-gradient(140deg,#0c1445,#1e3a8a,#0ea5e9)",
+      "letter": "C",
+      "year": "2025",
+      "tags": ["Full-Stack", "FastAPI", "Next.js", "WebSockets", "Trading", "MT5"],
+      "overview": "A professional copy trading system that mirrors a master trader's MT5 positions to client accounts in real time, with synchronized TP/SL updates and Telegram notifications.",
+      "description": [
+        "Chebbi Trading is a full-stack copy trading platform built around MetaTrader 5. A master trader places an order and — within milliseconds — every connected client account has the same position opened with proportional lot sizing. Modifications to take-profit and stop-loss are broadcast and applied live across all copies.",
+        "The backend is a FastAPI async service that maintains persistent MT5 connections through a 1700-line client module. A WebSocket manager handles real-time broadcasting of order lifecycle events (created, activated, updated, closed, cancelled) to authenticated dashboard sessions, with a 30-second heartbeat to keep connections alive.",
+        "The Next.js 15 dashboard gives admins a live view of all open positions, order history with win/loss breakdowns, and configurable per-user lot sizes per pair. Orders are filterable by symbol, status, direction, and date range, and can be bulk-exported to Excel. A Telegram bot mirrors every event as an interactive notification, storing message IDs for reply tracking."
+      ],
+      "images": [
+        "/projects/copy-trade/1.PNG",
+        "/projects/copy-trade/2.PNG",
+        "/projects/copy-trade/3.PNG",
+        "/projects/copy-trade/4.PNG"
+      ]
+    },
+    {
+      "slug": "chebbi",
+      "name": "Chebbi",
+      "sub": "Landing page for a professional trader with crypto payments",
+      "bg": "linear-gradient(140deg,#0a0a0a,#1a1a1a,#f59e0b)",
+      "letter": "C",
+      "year": "2025",
+      "tags": ["Full-Stack", "Next.js", "Landing Page", "Crypto Payments", "Trading"],
+      "overview": "A professional landing page for a pro trader — showcasing performance stats, trading services, and pricing plans with crypto payment integration.",
+      "description": [
+        "Chebbi is a high-converting landing page built for a professional trader. It presents the trader's track record, strategy, and services in a credibility-first layout designed to turn visitors into paying clients.",
+        "The site includes a full pricing section with tiered subscription plans. Payments are handled entirely via cryptocurrency, giving the trader a borderless, bank-free revenue stream. Each plan unlocks access to signals, mentorship, or copy trading depending on the tier.",
+        "The page is built with Next.js for fast load times and SEO, features animated performance charts, a testimonials section, and a contact form. All content is data-driven so the trader can update stats and pricing without touching code."
+      ],
+      "images": [
+        "/projects/chebbi/1.PNG",
+        "/projects/chebbi/2.PNG",
+        "/projects/chebbi/3.PNG",
+        "/projects/chebbi/4.PNG"
+      ],
+      "video": "/projects/chebbi/video.mp4"
+    },
+    {
+      "slug": "oil-erp",
+      "name": "Oil-ERP",
+      "sub": "Full-stack ERP for oil trading and quality control",
+      "bg": "linear-gradient(140deg,#78350f,#b45309,#d97706)",
+      "letter": "O",
+      "year": "2025",
+      "tags": ["Full-Stack", "Django", "ERP", "Quality Management"],
+      "overview": "An industry-specific ERP for oil trading companies — covering supplier sampling, laboratory quality analysis, procurement, and storage management.",
+      "description": [
+        "Oil-ERP is a comprehensive Enterprise Resource Planning system built for oil trading companies. It manages the full procurement workflow: from supplier sample creation through laboratory quality analysis, approval or rejection, and final oil reception with automatic pricing and storage allocation.",
+        "The quality control module tracks acidity, K232 and K270 spectroscopy values, and pesticide tests against per-oil-type thresholds. Each sample and reception gets an auto-generated reference number (ECH-YYYY-0001 and REC-YYYY-0001), and status workflows move entries from draft through confirmation to archive.",
+        "The platform enforces role-based access control with granular Django permissions, records a full audit log of every create, update, delete, and view action, and supports department-based user organization. Built on Django 5.2.7 with Bulma CSS, ApexCharts for analytics, and DataTables for paginated data grids."
+      ],
+      "images": [
+        "/projects/oil/login.PNG",
+        "/projects/oil/1.PNG",
+        "/projects/oil/2.PNG",
+        "/projects/oil/4.PNG",
+        "/projects/oil/5.PNG",
+        "/projects/oil/6.PNG"
+      ]
+    },
+    {
+      "slug": "trading-replay",
+      "name": "Trading Replay",
+      "sub": "Full-stack trading journal & backtesting tool",
+      "bg": "linear-gradient(140deg,#0f2027,#203a43,#2c5364)",
+      "letter": "T",
+      "year": "2025",
+      "tags": ["Full-Stack", "FastAPI", "Python", "Trading"],
+      "overview": "A backtesting platform that lets traders replay historical price action and practice trade entries on real MT5 data.",
+      "description": [
+        "Trading Replay is a full-stack trading journal built for discretionary traders who want to practice reading price action without risking real capital. You pick a symbol, timeframe, and date range, then step through candles one at a time — just like a live session.",
+        "The backend is a FastAPI server that pulls candlestick history directly from MetaTrader 5 and streams candles to the frontend over WebSockets. A SQLite database persists every session, trade, and stat between reloads. The system auto-detects market sessions (Asian, London, New York) and checks SL/TP levels on each new candle.",
+        "The frontend is a single-page trading interface built with Lightweight Charts. You can open long or short positions, set SL/TP via crosshair on the chart, and watch your equity curve update in real time. A companion stats page shows win rate, max drawdown, and cumulative P&L broken down by session."
+      ],
+      "images": [
+        "/projects/trading-replay/1.PNG",
+        "/projects/trading-replay/2.PNG",
+        "/projects/trading-replay/3.PNG",
+        "/projects/trading-replay/4.PNG"
+      ]
+    },
+    {
+      "slug": "afinah",
+      "name": "Afinah ERP",
+      "sub": "Full-stack ERP for construction and engineering firms",
+      "bg": "linear-gradient(140deg,#1e293b,#334155,#0f766e)",
+      "letter": "A",
+      "year": "2025",
+      "tags": ["Full-Stack", "ERP", "Django", "Construction", "Engineering"],
+      "overview": "A comprehensive ERP system for construction and engineering companies — covering project tracking, document control, HR, finance, and compliance workflows.",
+      "description": [
+        "Afinah is a full-stack ERP designed for the operational complexity of construction and engineering firms. It centralizes project management, workforce administration, and financial control into a single platform built to match the pace of field operations.",
+        "The project management module handles daily and weekly reporting, material submission tracking, and approval workflows. Compliance tools cover RFIs (Requests for Information), PCCs, and full document control — giving site teams and project managers a shared source of truth without chasing emails or paper trails.",
+        "Employee experience is a first-class concern: Afinah includes timesheets, shift scheduling, and a full HR module for onboarding and records management. Finance tools manage budgets and procurement with approval chains that keep spending accountable across projects.",
+        "The administration layer covers policy management, compliance templates, and document versioning — so firms can enforce standards across all active projects from a central dashboard."
+      ],
+      "images": [
+        "/projects/afinah/home.jpg",
+        "/projects/afinah/list.jpg",
+        "/projects/afinah/forms.jpg",
+        "/projects/afinah/charts.jpg"
+      ]
+    },
+    {
+      "slug": "overpowered-deepseek",
+      "name": "Overpowered DeepSeek",
+      "sub": "Chrome extension for DeepSeek power users",
+      "bg": "linear-gradient(140deg,#0a0a1a,#1e3a8a,#2563eb)",
+      "letter": "O",
+      "year": "2025",
+      "tags": ["Chrome Extension", "JavaScript", "Browser Extension"],
+      "overview": "A Chrome extension that supercharges DeepSeek with smart search, folder organization, chat export, auto-retry, and custom AI prompts.",
+      "description": [
+        "Overpowered DeepSeek is a Chrome extension that turns DeepSeek into a productivity powerhouse. It tackles the platform's biggest pain points — unreliable server errors, no chat organization, and missing power-user features — and solves them without touching DeepSeek's servers.",
+        "The auto-retry engine detects the 'server is busy' and 'sending messages too frequently' errors and automatically resends your message after a configurable delay. A DevTools panel surfaces response times and retry stats so you can tune the delay to your usage pattern.",
+        "For organization, the extension injects a full folder and subfolder system into the DeepSeek sidebar. You can drag chats into nested folders, rename or delete folders with one click, and search across all past dialogs — with auto-scroll jumping straight to the result.",
+        "On the AI side, users can set a preferred language, tone, and writing style that gets applied to every conversation. A custom prompt library supports favorites, categories, and tags. Any chat can have a sticky note attached, and the export engine lets you dump chats as JSON, TXT, or Markdown. All data stays local — nothing leaves the browser."
+      ],
+      "images": [
+        "/projects/Overpowered-DeepSeek/unnamed.png",
+        "/projects/Overpowered-DeepSeek/unnamed (1).png",
+        "/projects/Overpowered-DeepSeek/unnamed (2).png",
+        "/projects/Overpowered-DeepSeek/unnamed (3).png"
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "name": "TraderHunter",
+      "bg": "linear-gradient(140deg,#0f172a,#065f46,#10b981)",
+      "letter": "T",
+      "type": "Telegram BOT · AI",
+      "href": "#",
+      "description": "AI-powered Telegram bot that analyzes a trader's claim history, screenshots, and social footprint to determine if they're legitimate or a scam."
+    },
+    {
+      "name": "Egybest Scraper",
+      "bg": "linear-gradient(140deg,#1a0a2e,#6d28d9,#a855f7)",
+      "letter": "E",
+      "type": "Python Scraper",
+      "href": "#",
+      "description": "Scrapes movie and series metadata, posters, ratings, and download links from Egybest."
+    },
+    {
+      "name": "Planetwin365 Scraper",
+      "bg": "linear-gradient(140deg,#0c1a0c,#14532d,#22c55e)",
+      "letter": "P",
+      "type": "Python Scraper",
+      "href": "#",
+      "description": "Extracts live odds, match data, and betting markets from Planetwin365 for sports analytics."
+    },
+    {
+      "name": "Cima4u Scraper",
+      "bg": "linear-gradient(140deg,#1c1917,#b45309,#f59e0b)",
+      "letter": "C",
+      "type": "Python Scraper",
+      "href": "#",
+      "description": "Scrapes Arabic movie and series content, metadata, and streaming links from Cima4u."
+    },
+    {
+      "name": "Shahd4u Scraper",
+      "bg": "linear-gradient(140deg,#1e1b4b,#7c3aed,#c084fc)",
+      "letter": "S",
+      "type": "Python Scraper",
+      "href": "#",
+      "description": "Extracts series episodes, metadata, and media URLs from Shahd4u for content aggregation."
+    },
+    {
+      "name": "GSP.se Scraper",
+      "bg": "linear-gradient(140deg,#0c1445,#1e3a8a,#3b82f6)",
+      "letter": "G",
+      "type": "Python Scraper",
+      "href": "#",
+      "description": "Scrapes product listings and pricing data from GSP.se."
+    },
+    {
+      "name": "Haypp Scraper",
+      "bg": "linear-gradient(140deg,#052e16,#15803d,#4ade80)",
+      "letter": "H",
+      "type": "Python Scraper",
+      "href": "#",
+      "description": "Extracts snus and nicotine product data, prices, and availability from Haypp."
+    },
+    {
+      "name": "Medisupplies Scraper",
+      "bg": "linear-gradient(140deg,#0f172a,#0369a1,#38bdf8)",
+      "letter": "M",
+      "type": "Python Scraper",
+      "href": "#",
+      "description": "Scrapes medical supply product listings, SKUs, and pricing from Medisupplies."
+    },
+    {
+      "name": "Nilsolsson Scraper",
+      "bg": "linear-gradient(140deg,#1c1917,#78350f,#d97706)",
+      "letter": "N",
+      "type": "Python Scraper",
+      "href": "#",
+      "description": "Extracts product catalog and inventory data from Nilsolsson."
+    },
+    {
+      "name": "Nordic Souvenirs Scraper",
+      "bg": "linear-gradient(140deg,#0f172a,#1e3a8a,#0ea5e9)",
+      "letter": "N",
+      "type": "Python Scraper",
+      "href": "#",
+      "description": "Scrapes souvenir product data and imagery from Nordic Souvenirs online store."
+    },
+    {
+      "name": "SerpAPI Scraper",
+      "bg": "linear-gradient(140deg,#1a1a2e,#e94560,#ff6b6b)",
+      "letter": "S",
+      "type": "Python Scraper",
+      "href": "#",
+      "description": "Automates Google search result extraction via SerpAPI with structured output and filtering."
+    },
+    {
+      "name": "Snussidan Scraper",
+      "bg": "linear-gradient(140deg,#14532d,#166534,#86efac)",
+      "letter": "S",
+      "type": "Python Scraper",
+      "href": "#",
+      "description": "Scrapes snus product listings, flavors, strengths, and prices from Snussidan."
+    },
+    {
+      "name": "Souvenirs Scraper",
+      "bg": "linear-gradient(140deg,#3b0764,#7e22ce,#e879f9)",
+      "letter": "S",
+      "type": "Python Scraper",
+      "href": "#",
+      "description": "Generic souvenir product scraper with multi-site support and structured JSON export."
+    },
+    {
+      "name": "CrackThemes Scraper",
+      "bg": "linear-gradient(140deg,#0a0a0a,#1a1a1a,#f59e0b)",
+      "letter": "C",
+      "type": "Python Scraper",
+      "href": "#",
+      "description": "Extracts WordPress theme metadata, previews, and download links from CrackThemes."
+    },
+    {
+      "name": "FreeWP Scraper",
+      "bg": "linear-gradient(140deg,#0c1445,#1d4ed8,#60a5fa)",
+      "letter": "F",
+      "type": "Python Scraper",
+      "href": "#",
+      "description": "Scrapes free WordPress theme and plugin listings with version tracking."
+    },
+    {
+      "name": "Weaplay Scraper",
+      "bg": "linear-gradient(140deg,#1e1b4b,#4338ca,#818cf8)",
+      "letter": "W",
+      "type": "Python Scraper",
+      "href": "#",
+      "description": "Extracts game data, reviews, and media assets from the Weaplay platform."
+    },
+    {
+      "name": "Xavi Scraper",
+      "bg": "linear-gradient(140deg,#1c1917,#292524,#a8a29e)",
+      "letter": "X",
+      "type": "Python Scraper",
+      "href": "#",
+      "description": "Custom product and content scraper built for the Xavi platform."
+    }
+  ],
+  "experience": [
+    {
+      "role": "Backend Developer",
+      "company": "Freelance",
+      "period": "2014 — Present",
+      "bg": "linear-gradient(140deg,#0f172a,#1d4ed8)",
+      "letter": "B",
+      "type": "profession"
+    },
+    {
+      "role": "Frontend Development",
+      "company": "Can do it, not my job",
+      "period": "",
+      "bg": "linear-gradient(140deg,#1e1b4b,#7c3aed,#a855f7)",
+      "letter": "F",
+      "type": "hobby"
+    },
+    {
+      "role": "Cyber Security",
+      "company": "Can do it, not my job",
+      "period": "",
+      "bg": "linear-gradient(140deg,#1a0a0a,#7f1d1d,#ef4444)",
+      "letter": "C",
+      "type": "hobby"
+    },
+    {
+      "role": "DevOps",
+      "company": "Can do it, not my job",
+      "period": "",
+      "bg": "linear-gradient(140deg,#052e16,#166534,#4ade80)",
+      "letter": "D",
+      "type": "hobby"
+    }
+  ],
+  "skills": [
+    "Next.js",
+    "FastAPI",
+    "Django",
+    "Python",
+    "JavaScript",
+    "REST APIs",
+    "WebSockets",
+    "AI Integration",
+    "Redis",
+    "Blockchain",
+    "ERP Development",
+    "Chrome Extensions",
+    "Web Scraping",
+    "MT5 Integration",
+    "OCR",
+    "PostgreSQL",
+    "SQLite"
+  ]
+}

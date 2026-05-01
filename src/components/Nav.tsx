@@ -28,11 +28,14 @@ const ProjectsIcon = () => (
   </svg>
 );
 
-const ProductsIcon = () => (
+const ScriptsBotsIcon = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-[22px] h-[22px]">
-    <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
-    <line x1="3" y1="6" x2="21" y2="6"/>
-    <path d="M16 10a4 4 0 0 1-8 0"/>
+    <rect x="3" y="11" width="18" height="10" rx="2"/>
+    <circle cx="12" cy="5" r="2"/>
+    <path d="M12 7v4"/>
+    <line x1="8" y1="16" x2="8" y2="16.01"/>
+    <line x1="12" y1="16" x2="12" y2="16.01"/>
+    <line x1="16" y1="16" x2="16" y2="16.01"/>
   </svg>
 );
 
@@ -67,7 +70,7 @@ const navLinks = [
   { href: "/", label: "Home", icon: HomeIcon },
   { href: "/about", label: "About", icon: AboutIcon },
   { href: "/projects", label: "Projects", icon: ProjectsIcon },
-  { href: "/products", label: "Products", icon: ProductsIcon },
+  { href: "/scripts-bots", label: "Scripts & BOTs", icon: ScriptsBotsIcon },
 ];
 
 export function Nav() {
@@ -79,7 +82,7 @@ export function Nav() {
 
   return (
     <nav
-      className="flex items-center px-[20px] py-[14px] rounded-2xl"
+      className="flex items-center px-[14px] sm:px-[20px] py-[14px] rounded-2xl"
       style={{ background: "var(--card)", border: "1px solid var(--border)", boxShadow: "var(--shadow)" }}
     >
       <div className="flex items-center gap-0.5 flex-1">
@@ -111,11 +114,11 @@ export function Nav() {
         </button>
         <Link
           href="/hire"
-          className="inline-flex items-center gap-3 rounded-sm px-5 py-2.5 text-[14px] font-semibold tracking-wide transition-opacity duration-150 hover:opacity-80"
+          className="inline-flex items-center gap-2 rounded-sm px-3 sm:px-5 py-2.5 text-[14px] font-semibold tracking-wide transition-opacity duration-150 hover:opacity-80"
           style={{ background: "var(--primary)", color: "var(--primary-foreground)" }}
         >
           <PlusCircleIcon />
-          Hire Me
+          <span className="hidden sm:inline">Hire Me</span>
         </Link>
       </div>
     </nav>

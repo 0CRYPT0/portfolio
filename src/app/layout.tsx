@@ -10,9 +10,28 @@ const inter = Inter({
   weight: ["300", "400", "500", "600", "700", "800", "900"],
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
+  ? `https://${process.env.NEXT_PUBLIC_SITE_URL}`
+  : process.env.VERCEL_URL
+  ? `https://${process.env.VERCEL_URL}`
+  : 'http://localhost:3000'
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Oussema — Full-Stack Developer",
   description: "Full-stack developer from Tunisia. Building web apps, ERPs, and automation tools.",
+  openGraph: {
+    type: "website",
+    title: "Oussema — Full-Stack Developer",
+    description: "Full-stack developer from Tunisia. Building web apps, ERPs, and automation tools.",
+    siteName: "Oussema's Portfolio",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Oussema — Full-Stack Developer",
+    description: "Full-stack developer from Tunisia. Building web apps, ERPs, and automation tools.",
+    creator: "@O_SamaX",
+  },
 };
 
 export default function RootLayout({

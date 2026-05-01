@@ -1,8 +1,4 @@
 import { NextRequest, NextResponse } from "next/server";
-import { promises as fs } from "fs";
-import path from "path";
-
-const MESSAGES_FILE = path.join(process.cwd(), "src", "data", "messages.json");
 
 export async function POST(request: NextRequest) {
   const body = await request.json();
@@ -12,18 +8,30 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Missing fields" }, { status: 400 });
   }
 
-  const entry = {
-    id: Date.now().toString(),
+  const safeBody = {
     name: String(name).slice(0, 200),
     email: String(email).slice(0, 200),
     message: String(message).slice(0, 2000),
-    sentAt: new Date().toISOString(),
   };
 
-  const raw = await fs.readFile(MESSAGES_FILE, "utf-8");
-  const messages = JSON.parse(raw);
-  messages.push(entry);
-  await fs.writeFile(MESSAGES_FILE, JSON.stringify(messages, null, 2));
+  // Send email via Resend — set RESEND_API_KEY in Vercel env vars
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      "Authorization": `Bearer ${process.env.RESEND_API_KEY}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      from: "Portfolio Contact <onboarding@resend.dev>",
+      to: ["tayzonoussema@gmail.com"],
+      subject: `New message from ${safeBody.name}`,
+      text: `From: ${safeBody.name} <${safeBody.email}>\n\n${safeBody.message}`,
+    }),
+  });
+
+  if (!res.ok) {
+    return NextResponse.json({ error: "Failed to send message" }, { status: 500 });
+  }
 
   return NextResponse.json({ ok: true });
 }
